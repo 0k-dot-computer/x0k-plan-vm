@@ -1,0 +1,15 @@
+@boot
+
+; D-002 — BPLAN Add applied to a quoted-nat pin.
+;   legacy + plan-vm : 7  (nat() unwraps P(N k))
+;   marduk           : 4  (a pin is not a nat -> 0)
+(#bind d002 ((#pin "B") ("Add" (#pin 3) 4)))
+
+; D-003 — stuck application: head is a bare nat, arity 0, can never saturate.
+;   Per SPEC E[o:(f x)] = Ef; Ho(Af) with A@ = 0 and Hoa = o, the ARGUMENT
+;   must never be forced. legacy + plan-vm force it (giving (0 5));
+;   marduk leaves it as (0 (B ("Add" 2 3))).
+(#bind d003 (0 ((#pin "B") ("Add" 2 3))))
+
+(Trace d002 0)
+(Trace d003 0)

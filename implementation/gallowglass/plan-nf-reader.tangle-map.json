@@ -1,0 +1,17 @@
+{
+  "source": "implementation/gallowglass/plan-nf-reader.md",
+  "source_hash": "7aec4d992eef28d7",
+  "pipelines": [
+    {
+      "kind": "identity-tangle",
+      "input_hashes": {},
+      "config_hash": "ebc2b7a3120e6f3b",
+      "outputs": [
+        {
+          "path": "substrate/crates/platform/gls/core/plan-nf.gls",
+          "hash": "5a194a12cb2cabea"
+        }
+      ]
+    }
+  ]
+}

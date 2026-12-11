@@ -1,0 +1,44 @@
+{
+  "kind": "value",
+  "note": "(0 (omega 0)) \u2014 a stuck application (head is a bare nat, arity 0) whose ARGUMENT diverges. Per SPEC.txt this is ALREADY A VALUE: E evaluates only the head, A@ = 0, and Hoa = o returns the app untouched, so nothing ever reaches the argument. marduk returns it. plan-vm dies with 'work stack exceeded'; legacy dies with RecursionError. Demonstrates that D-003's over-reduction is not a cosmetic difference in the printed form \u2014 it changes TERMINATION. Note the harness scores this PASS on the legacy lane under 'both lanes error, treated as agreement': the two agree, and both are wrong. Agreement in error is not evidence of conformance.",
+  "value": [
+    "a",
+    [
+      "n",
+      "0"
+    ],
+    [
+      "a",
+      [
+        "l",
+        "1",
+        [
+          "n",
+          "6f"
+        ],
+        [
+          "a",
+          [
+            "a",
+            [
+              "n",
+              "0"
+            ],
+            [
+              "n",
+              "0"
+            ]
+          ],
+          [
+            "n",
+            "1"
+          ]
+        ]
+      ],
+      [
+        "n",
+        "0"
+      ]
+    ]
+  ]
+}

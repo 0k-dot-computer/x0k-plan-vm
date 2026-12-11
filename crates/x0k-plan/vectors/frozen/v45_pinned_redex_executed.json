@@ -1,0 +1,7 @@
+{
+ "vector": "v45_pinned_redex_executed",
+ "kind": "value",
+ "expect": {
+  "load": {"error":"RedexPin: a law"}
+ }
+}

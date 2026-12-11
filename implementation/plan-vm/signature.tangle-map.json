@@ -1,0 +1,17 @@
+{
+  "source": "implementation/plan-vm/signature.md",
+  "source_hash": "497a19a73fd0eeda",
+  "pipelines": [
+    {
+      "kind": "identity-tangle",
+      "input_hashes": {},
+      "config_hash": "b2ed12af7216a3da",
+      "outputs": [
+        {
+          "path": "crates/x0k-plan/src/signature.rs",
+          "hash": "f2e46ddeb4b31424"
+        }
+      ]
+    }
+  ]
+}

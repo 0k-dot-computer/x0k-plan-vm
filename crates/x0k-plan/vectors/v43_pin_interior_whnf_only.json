@@ -1,0 +1,5 @@
+{
+  "kind": "value",
+  "note": "S0(2 ...) over (<0> (0 (0 BAD))). S0(0 i) = Ei; <i> takes the interior to WHNF, (0 BAD), and no further; the p-branch {1 0 0xb1} ignores it: 0xb1 (177) unless an engine forces a pin's interior past WHNF when it builds the pin. Pins the restated D-007.",
+  "value": ["a", ["p", ["n", "0"]], ["a", ["a", ["a", ["a", ["a", ["a", ["n", "2"], ["l", "1", ["n", "0"], ["n", "b1"]]], ["l", "3", ["n", "0"], ["n", "b2"]]], ["l", "2", ["n", "0"], ["n", "b3"]]], ["n", "b4"]], ["l", "1", ["n", "0"], ["n", "b5"]]], ["a", ["p", ["n", "0"]], ["a", ["n", "0"], ["a", ["n", "0"], ["a", ["p", ["a", ["n", "0"], ["n", "1"]]], ["n", "2"]]]]]]]
+}

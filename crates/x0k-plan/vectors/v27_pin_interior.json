@@ -1,0 +1,2 @@
+{"kind":"value","note":"Pin((<0> 7)) — does E descend INTO a pin? SPEC: E[o] = o for a non-app, so a pin is returned untouched and its interior is never reduced. Since D-034 (2026-10-03) the pin does not decode: its interior (<0> 7) is a redex, a pinned nat of arity 1 with its one argument, which no evaluation builds (S0(0 i) evaluates i first). The frozen record holds the decode refusal, RedexPin. What E does with a pin's interior is pinned by v43 and v44.",
+ "value":["p",["a",["p",["n","0"]],["n","7"]]]}

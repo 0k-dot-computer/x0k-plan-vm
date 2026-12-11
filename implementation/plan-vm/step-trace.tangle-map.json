@@ -1,0 +1,17 @@
+{
+  "source": "implementation/plan-vm/step-trace.md",
+  "source_hash": "c83bbbdf6a10c785",
+  "pipelines": [
+    {
+      "kind": "identity-tangle",
+      "input_hashes": {},
+      "config_hash": "a00d87008dddef2a",
+      "outputs": [
+        {
+          "path": "crates/x0k-plan/src/trace.rs",
+          "hash": "018711fe177a2940"
+        }
+      ]
+    }
+  ]
+}

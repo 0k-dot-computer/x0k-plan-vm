@@ -1,0 +1,16 @@
+{
+  "kind": "value",
+  "comment": "D-022 (ruled, operator, 2026-09-26). W = (5 T (<0> (0 (3 T)))), T = (<{1 i 1}> 4) shared by the data head (5 T) and the pin interior. Journaling the head forces T: seed bytes and pin id taken before it, after it, or only after it must agree; the journal bytes are the normal form's.",
+  "value": ["a",
+    ["a", ["n", "5"],
+      ["a!", 1, ["p", ["l", "1", ["n", "69"], ["n", "1"]]], ["n", "4"]]],
+    ["a", ["p", ["n", "0"]],
+      ["a", ["n", "0"],
+        ["a", ["n", "3"], ["r", 1]]]]],
+  "identity": {
+    "value_seed_hex": "01000000000000000000000000000000000000000000000006000000000000000c00000000000000050169040003a2fc89c52c4275939185a565ebeb42db0800",
+    "pin_id": "ac54294a471fe2a5097240a4193e20940a3e14a572a7e02b5b8fac66374ad1a2",
+    "journal_bytes": "[\"a\",[\"n\",\"5\"],[\"n\",\"4\"]]",
+    "journal_blake3": "7fa9cfbd954221650b2724288e768361f2778e7e3b47f3ff2e0175bb2b9e5e68"
+  }
+}

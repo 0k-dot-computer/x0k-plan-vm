@@ -1,0 +1,33 @@
+{
+  "source": "implementation/plan-vm/vm-server.md",
+  "source_hash": "28282430a1c5e92a",
+  "pipelines": [
+    {
+      "kind": "identity-tangle",
+      "input_hashes": {},
+      "config_hash": "9acf5f4db78e0c86",
+      "outputs": [
+        {
+          "path": "crates/x0k-plan/src/protocol.rs",
+          "hash": "4db21a54f45b9e62"
+        },
+        {
+          "path": "crates/x0k-plan/src/pin.rs",
+          "hash": "8bdbbe136292d12a"
+        },
+        {
+          "path": "crates/x0k-plan/tests/vm_server_pins.rs",
+          "hash": "ddb7e134a9669cd9"
+        },
+        {
+          "path": "crates/x0k-plan/src/memo.rs",
+          "hash": "6fd72708e4d287fb"
+        },
+        {
+          "path": "crates/x0k-plan/src/client.rs",
+          "hash": "ae1bccd7980f1d06"
+        }
+      ]
+    }
+  ]
+}

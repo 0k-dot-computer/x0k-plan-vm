@@ -1,0 +1,9 @@
+{
+ "kind": "value",
+ "comment": "Contract P6 regression: bare 'Law' spine with a 4th argument must ERROR in both lanes (the reference exact-unpacks _b_law; general prims drop extras). Found by the contract suite, 2026-07-18.",
+ "value": [
+  "a",
+  ["p", ["n", "42"]],
+  ["a", ["a", ["a", ["a", ["n", "77614c"], ["n", "2"]], ["n", "7"]], ["n", "9"]], ["n", "0"]]
+ ]
+}

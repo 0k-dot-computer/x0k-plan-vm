@@ -1,0 +1,5 @@
+{
+  "kind": "value",
+  "note": "Control for v42-v44. (<(0 1)> 2) applies a pin whose interior is an application; X has no rule for it (X[<{a m b}>, e] needs a law, X[<o:@> x, e] a nat), so every engine refuses. v42-v44 carry this term where evaluation must not reach it: an answer from them means no engine forced it.",
+  "value": ["a", ["p", ["a", ["n", "0"], ["n", "1"]]], ["n", "2"]]
+}

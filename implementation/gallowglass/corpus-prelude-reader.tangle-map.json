@@ -1,0 +1,21 @@
+{
+  "source": "implementation/gallowglass/corpus-prelude-reader.md",
+  "source_hash": "03d415f535d12abb",
+  "pipelines": [
+    {
+      "kind": "identity-tangle",
+      "input_hashes": {},
+      "config_hash": "85d49adbbe261c86",
+      "outputs": [
+        {
+          "path": "substrate/crates/platform/gls/core/read.gls",
+          "hash": "25610ec990abfc03"
+        },
+        {
+          "path": "substrate/crates/platform/gls/demo/read-tests.gls",
+          "hash": "1762712c4edb8036"
+        }
+      ]
+    }
+  ]
+}

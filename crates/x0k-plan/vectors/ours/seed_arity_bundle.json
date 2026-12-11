@@ -1,0 +1,14 @@
+{
+  "kind": "preserving_seed",
+  "comment": "Rust-only seed-load contract: the gls transport bundle A(A(entry, reify), kroot) is a saturated redex, so normalizing load runs it instead of loading it (the 2026-07-19 'law-arity mangling' report). Entry quotes 7, so the reduced inner node is that nat.",
+  "value": [
+    "a",
+    ["a",
+      ["l", "1", ["n", "7972746e65"], ["a", ["n", "0"], ["n", "7"]]],
+      ["l", "3", ["n", "7966696572"], ["n", "1"]]
+    ],
+    ["l", "2", ["n", "746f6f726b"], ["n", "1"]]
+  ],
+  "seed_hex": "01000000000000000000000000000000030000000000000005000000000000000d00000000000000656e74727900000072656966790000006b726f6f74000000010007030242b29a39dc2457b3e8cf4fb6d074282367624c0100000000000000",
+  "normalizing_resave_hex": "010000000000000000000000000000000100000000000000030000000000000005000000000000006b726f6f74000000070102e2ece8f4a74400000000000000"
+}

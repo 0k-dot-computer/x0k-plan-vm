@@ -1,0 +1,20 @@
+{
+  "kind": "value",
+  "comment": "D-022 (ruled, operator, 2026-09-26). F = <{1 f (0 (0 7 (0 C)) 1)}>, C = (<{1 i 1}> 4): a law whose body quotes a redex, so every call returns (7 C x) with the SAME C node. A host keeps force(load_seed(bytes)) and applies it in two segments, journaling each result (which forces C). Results, journal hashes, the cached value's seed and id, and the count of C's reductions per segment must be identical.",
+  "value": ["p", ["l", "1", ["n", "66"],
+    ["a",
+      ["a", ["n", "0"],
+        ["a",
+          ["a", ["n", "0"], ["n", "7"]],
+          ["a", ["n", "0"],
+            ["a", ["p", ["l", "1", ["n", "69"], ["n", "1"]]], ["n", "4"]]]]],
+      ["n", "1"]]]],
+  "identity": {
+    "argument": ["n", "a"],
+    "counted_law": ["l", "1", ["n", "69"], ["n", "1"]],
+    "seed_hex": "01000000000000000000000000000000000000000000000006000000000000001000000000000000016600076904625c0ac35cea708790ede674f13b42e3e0299c83b414ac000000",
+    "pin_id": "9704b6b8da1d057626ce860a74c132807909b86590595f81c7075080a8d93b5f",
+    "journal_bytes": "[\"a\",[\"a\",[\"n\",\"7\"],[\"n\",\"4\"]],[\"n\",\"a\"]]",
+    "journal_blake3": "d20ee315a528d8c5cc50649de6150677280c3fe3ddc6ef2cfaa025cb1732b2d3"
+  }
+}

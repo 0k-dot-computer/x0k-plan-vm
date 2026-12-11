@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = ["crates/x0k-plan",
+]
+
+[workspace.package]
+edition = "2021"
+
+[workspace.dependencies]
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3

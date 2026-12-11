@@ -1,0 +1,5 @@
+{
+  "kind": "value",
+  "comment": "Regression: fuzz (seeds 1/7/42/20260718) caught the explicit-stack rewrite dropping Unpin's combine arm — corpus had no Unpin vector. (B ('Unpin' (Pin 7))) = 7.",
+  "value": ["a", ["p", ["n", "42"]], ["a", ["n", "6e69706e55"], ["p", ["n", "7"]]]]
+}

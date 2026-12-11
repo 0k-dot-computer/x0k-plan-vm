@@ -1,0 +1,11 @@
+# Where this tree came from. Machine-readable; one key per line.
+url	https://github.com/sigilante/gallowglass
+commit	835bd74532ae4d84abdbc72680a8d7cdfd57e216
+tag	v1.0.0
+date	2026-06-26
+subset	compiler spec prelude gallowglass_kernel tools tests bootstrap dev/__init__.py dev/harness LICENSE README.md SPEC.md MAP.md vendor.lock
+# The subset is copied verbatim, directories whole, so a base bump is a re-copy
+# followed by a replay of the divergence commits (FORK.md), never a merge.
+# `bootstrap/` and `dev/harness/` are the Python bootstrap compiler and the
+# evaluator `tools/gls` and servitor's Python host drive; with them in the
+# subset, `tests/bootstrap/*.py` exercises a tree that is here.

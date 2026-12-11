@@ -1,0 +1,37 @@
+-- Mutually recursive groups that call lets already compiled, and lets that
+-- follow a group without joining it. Each group compiles as one group only
+-- if codegen's SCC pass finds it whole; a member left out of every group is
+-- compiled alone, before its siblings exist, and is refused (an unbound
+-- name). `third-party/gallowglass/FORK.md`, divergence 47.
+external mod Reaver.BPLAN {
+  add : Nat → Nat → Nat
+  sub : Nat → Nat → Nat
+}
+
+let bump = λ n → Reaver.BPLAN.add n 1
+
+-- A pair whose first member calls bump, a finished group.
+let even = λ n → match n { | 0 → bump 0 | _ → odd (Reaver.BPLAN.sub n 1) }
+let odd = λ n → match n { | 0 → 0 | _ → even (Reaver.BPLAN.sub n 1) }
+
+-- Follows the pair and calls into it; it is no member of it.
+let after = λ n → Reaver.BPLAN.add (even n) 10
+
+-- A cycle of three whose members call the follower and bump.
+let one = λ n → match n { | 0 → after 0 | _ → two (Reaver.BPLAN.sub n 1) }
+let two = λ n → match n { | 0 → bump 20 | _ → three (Reaver.BPLAN.sub n 1) }
+let three = λ n → match n { | 0 → 30 | _ → one (Reaver.BPLAN.sub n 1) }
+
+-- Recursive on itself only, calling the pair.
+let count = λ acc n → match n { | 0 → acc | _ → count (Reaver.BPLAN.add acc (odd n)) (Reaver.BPLAN.sub n 1) }
+
+let from_even_4 = even 4
+let from_even_7 = even 7
+let from_odd_7 = odd 7
+let from_after_6 = after 6
+let from_one_0 = one 0
+let from_one_1 = one 1
+let from_one_2 = one 2
+let from_one_3 = one 3
+let from_two_2 = two 2
+let from_count = count 0 5

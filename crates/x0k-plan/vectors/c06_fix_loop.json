@@ -1,0 +1,12 @@
+{
+ "kind": "cog",
+ "module": "Eff",
+ "entry": "prog",
+ "budget": null,
+ "source": "external mod Core.PLAN {\n  inc : Nat \u2192 Nat\n}\n\neff Oracle {\n  ask : Nat \u2192 Nat\n}\n\ntype Xs =\n  | XNil\n  | XCons Nat Xs\n\nlet each : Xs \u2192 Nat\n  = fix fn self \u2192 fn xs \u2192 match xs {\n      | XNil      \u2192 pure 0\n      | XCons h t \u2192 (r1 \u2190 ask h in self t)\n    }\n\nlet prog : Nat\n  = each (XCons 1 (XCons 2 (XCons 3 XNil)))\n",
+ "results": [
+  10,
+  20,
+  30
+ ]
+}

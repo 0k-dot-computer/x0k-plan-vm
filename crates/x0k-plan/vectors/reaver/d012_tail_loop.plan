@@ -1,0 +1,3 @@
+@boot
+(#bind loop (#pin (#law "loop" (loop x) (loop x))))
+(Trace (loop 1) 0)

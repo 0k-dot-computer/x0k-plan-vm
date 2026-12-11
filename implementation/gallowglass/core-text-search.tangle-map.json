@@ -1,0 +1,17 @@
+{
+  "source": "implementation/gallowglass/core-text-search.md",
+  "source_hash": "0bf9cfab2ad73922",
+  "pipelines": [
+    {
+      "kind": "identity-tangle",
+      "input_hashes": {},
+      "config_hash": "d6b36d2541d7b897",
+      "outputs": [
+        {
+          "path": "substrate/crates/platform/gls/core/text/search.gls",
+          "hash": "2029663ec27dd1ac"
+        }
+      ]
+    }
+  ]
+}

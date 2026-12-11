@@ -1,0 +1,35 @@
+-- A member of a mutually recursive group called from inside a field arm, a
+-- catch-all beside field arms, a catch-all beside nullary arms only and a
+-- wide arm.  Each reads the group's shared row through `__shared__`, which
+-- the handler captures.
+external mod Reaver.BPLAN {
+  add : Nat → Nat → Nat
+  sub : Nat → Nat → Nat
+  eq : Nat → Nat → Nat
+}
+
+type Two =
+  | TwoA Nat Nat
+  | TwoB Nat
+  | TwoC
+
+let ping = λ count step → match step { | TwoA left right → pong (Reaver.BPLAN.add count left) | TwoB other → other | TwoC → 0 }
+let pong = λ count → match (Reaver.BPLAN.eq count 0) { | 0 → ping (Reaver.BPLAN.sub count 1) (TwoB count) | _ → 7 }
+
+let tick = λ base step → match step { | TwoB other → Reaver.BPLAN.add base other | _ → tock base }
+let tock = λ base → match base { | 0 → 0 | _ → tick 0 (TwoB base) }
+let leaf_only = λ base step → match step { | TwoC → 1 | _ → tock base }
+
+type Tri =
+  | TriA Nat Nat Nat
+  | TriB Nat
+
+let walk = λ acc tri → match tri { | TriA first second third → back (Reaver.BPLAN.add acc third) | TriB last → Reaver.BPLAN.add acc last }
+let back = λ acc → walk acc (TriB 1)
+
+let from_field = ping 2 (TwoA 3 4)
+let from_leaf = ping 2 (TwoB 9)
+let from_wild = tick 6 (TwoA 1 2)
+let from_arm = tick 6 (TwoB 1)
+let from_leaf_wild = leaf_only 8 (TwoB 1)
+let from_wide = walk 10 (TriA 1 2 3)

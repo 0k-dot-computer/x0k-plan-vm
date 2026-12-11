@@ -1,0 +1,58 @@
+-- Matches on constructors wider than two fields (FORK.md divergence 20).
+external mod Reaver.BPLAN {
+  add : Nat → Nat → Nat
+}
+
+type Shape =
+  | Dot
+  | Line Nat
+  | Span Nat Nat
+  | Tri Nat Nat Nat
+  | Quad Nat Nat Nat Nat
+
+-- every field of the widest constructor, one at a time
+let tri_first = λ shape → match shape { | Tri first _ _ → first | _ → 0 }
+let tri_middle = λ shape → match shape { | Tri _ middle _ → middle | _ → 0 }
+let tri_last = λ shape → match shape { | Tri _ _ last → last | _ → 0 }
+
+-- every arity in one match, no catch-all
+let last_of = λ shape → match shape {
+  | Dot → 100
+  | Line one → one
+  | Span one two → two
+  | Tri one two three → three
+  | Quad one two three four → four
+}
+
+-- the sum of all four fields proves each binder is its own field
+let quad_sum = λ shape → match shape {
+  | Quad one two three four → Reaver.BPLAN.add (Reaver.BPLAN.add one two) (Reaver.BPLAN.add three four)
+  | _ → 0
+}
+
+-- an outer parameter captured into the wide arm and the catch-all
+let offset_last = λ base shape → match shape {
+  | Tri one two three → Reaver.BPLAN.add base three
+  | _ → base
+}
+
+-- a wide match inside a wide arm
+let nested = λ outer inner → match outer {
+  | Tri one two three → match inner { | Quad a b c d → Reaver.BPLAN.add three c | _ → one }
+  | _ → 0
+}
+
+let from_tri_first = tri_first (Tri 11 22 33)
+let from_tri_middle = tri_middle (Tri 11 22 33)
+let from_tri_last = tri_last (Tri 11 22 33)
+let from_tri_other = tri_last (Span 5 6)
+let from_last_dot = last_of Dot
+let from_last_line = last_of (Line 1)
+let from_last_span = last_of (Span 1 2)
+let from_last_tri = last_of (Tri 1 2 3)
+let from_last_quad = last_of (Quad 1 2 3 4)
+let from_quad_sum = quad_sum (Quad 1 20 300 4000)
+let from_offset = offset_last 40 (Tri 1 2 3)
+let from_offset_miss = offset_last 40 (Line 5)
+let from_nested = nested (Tri 1 2 3) (Quad 10 20 30 40)
+let from_nested_miss = nested (Tri 1 2 3) (Span 10 20)

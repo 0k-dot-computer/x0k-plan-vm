@@ -1,0 +1,59 @@
+{
+ "kind": "value",
+ "note": "(<66> (Type (<66> (Force (9 (<42> 0)))))): BPLAN Force normalizes all of its argument, so the refusing argument of the stuck application is evaluated and the call refuses, as it does in reaver (D-037). The argument alone, eliminated the same way without Force, is 3 in both engines (the control).",
+ "value": [
+  "a",
+  [
+   "p",
+   [
+    "n",
+    "42"
+   ]
+  ],
+  [
+   "a",
+   [
+    "n",
+    "65707954"
+   ],
+   [
+    "a",
+    [
+     "p",
+     [
+      "n",
+      "42"
+     ]
+    ],
+    [
+     "a",
+     [
+      "n",
+      "6563726f46"
+     ],
+     [
+      "a",
+      [
+       "n",
+       "9"
+      ],
+      [
+       "a",
+       [
+        "p",
+        [
+         "n",
+         "2a"
+        ]
+       ],
+       [
+        "n",
+        "0"
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ ]
+}

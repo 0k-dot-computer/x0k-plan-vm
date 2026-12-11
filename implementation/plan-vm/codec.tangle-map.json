@@ -1,0 +1,21 @@
+{
+  "source": "implementation/plan-vm/codec.md",
+  "source_hash": "7af5fbaaf85ecf2a",
+  "pipelines": [
+    {
+      "kind": "identity-tangle",
+      "input_hashes": {},
+      "config_hash": "6ab124fef43c7779",
+      "outputs": [
+        {
+          "path": "crates/x0k-plan/src/codec.rs",
+          "hash": "0cd6eb4bf2294335"
+        },
+        {
+          "path": "crates/x0k-plan/src/seed.rs",
+          "hash": "86728ad070b8b490"
+        }
+      ]
+    }
+  ]
+}

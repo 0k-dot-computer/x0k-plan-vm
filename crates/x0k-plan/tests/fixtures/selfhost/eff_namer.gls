@@ -1,0 +1,12 @@
+-- An eff block may write its interface's namer before its name: Fs's
+-- namer is x0k, and Own writes none. Both tag their operations as
+-- before: read is tag 0, note tag 1.
+eff x0k/Fs {
+  read : Nat → Nat
+}
+
+eff Own {
+  note : Nat → Nat
+}
+
+let answered : Nat = 0

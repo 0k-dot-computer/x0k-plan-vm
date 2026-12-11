@@ -1,0 +1,102 @@
+-- Text.Prim — the three text externals, exercised the way a cog body needs
+-- them: build a text, measure it, read its content back, compare two texts,
+-- and look a field up in a generic record by its NAME.
+--
+-- The last of those is the point. A host that cannot hand a body a record it
+-- can INSPECT has to hand-encode every field as a constructor tag, one
+-- encoder per body; a body that can compare two texts reads the same record
+-- generically. Text equality is the whole of that capability, and text
+-- equality is these three externals.
+
+external mod Core.Text.Prim {
+  mk_text  : Nat → Nat → Text
+  text_len : Text → Nat
+  text_nat : Text → Nat
+}
+
+external mod Reaver.BPLAN {
+  add : Nat → Nat → Nat
+  mul : Nat → Nat → Nat
+  eq  : Nat → Nat → Nat
+}
+
+-- The generic datum a serializer produces, as `methodology_nf` writes it.
+type NfDatum =
+  | NfNull
+  | NfText Text
+  | NfNat Nat
+  | NfList NfItems
+  | NfObject NfFields
+
+type NfItems  = | NfNoItems  | NfItem NfDatum NfItems
+type NfFields = | NfNoFields | NfField NfPair NfFields
+type NfPair   = | NfPair Text NfDatum
+
+-- text_eq: two texts are equal when their byte length and their packed
+-- content agree. A Text is the raw application of those two nats, so this
+-- is the whole of the comparison.
+let text_eq : Text → Text → Nat
+  = λ s t →
+      match (Reaver.BPLAN.eq (Core.Text.Prim.text_len s) (Core.Text.Prim.text_len t)) {
+        | 0 → 0
+        | _ → Reaver.BPLAN.eq (Core.Text.Prim.text_nat s) (Core.Text.Prim.text_nat t)
+      }
+
+-- nf_field / nf_get: a record read by name. This is the shape that lets one
+-- generic serializer replace a per-body encoder.
+let nf_field : Text → NfFields → NfDatum
+  = λ name fields →
+      match fields {
+        | NfNoFields → NfNull
+        | NfField pair rest →
+            match pair {
+              | NfPair label value →
+                  match (text_eq label name) {
+                    | 0 → nf_field name rest
+                    | _ → value
+                  }
+            }
+      }
+
+let nf_get : Text → NfDatum → NfDatum
+  = λ name datum →
+      match datum {
+        | NfObject fields → nf_field name fields
+        | _ → NfNull
+      }
+
+-- A record the host would otherwise hand-encode, built here as the object a
+-- generic serializer produces.
+let record : NfDatum
+  = NfObject (NfField (NfPair "rank" (NfNat 3))
+      (NfField (NfPair "unit" (NfText "gls-textprims"))
+        (NfField (NfPair "attempt" (NfNat 7)) NfNoFields)))
+
+let rank : Nat
+  = match (nf_get "rank" record) { | NfNat n → n | _ → 0 }
+
+let attempt : Nat
+  = match (nf_get "attempt" record) { | NfNat n → n | _ → 0 }
+
+let unit_len : Nat
+  = match (nf_get "unit" record) { | NfText t → Core.Text.Prim.text_len t | _ → 0 }
+
+let absent : Nat
+  = match (nf_get "nothing_binds_this" record) { | NfNull → 1 | _ → 0 }
+
+-- "hi" packed little-endian is 0x6968 = 26985; measuring and parsing the
+-- text built from those two nats must give them back.
+let built : Text = Core.Text.Prim.mk_text 2 26985
+
+-- One answer carrying every measurement: the round trip in the high digits,
+-- then rank, attempt, the looked-up text's length, and the absent field.
+let main : Nat
+  = Reaver.BPLAN.add
+      (Reaver.BPLAN.mul
+        (Reaver.BPLAN.add
+          (Reaver.BPLAN.mul (Core.Text.Prim.text_len built) 1000000)
+          (Core.Text.Prim.text_nat built))
+        1000)
+      (Reaver.BPLAN.add (Reaver.BPLAN.mul rank 100)
+        (Reaver.BPLAN.add (Reaver.BPLAN.mul attempt 10)
+          (Reaver.BPLAN.add unit_len absent)))

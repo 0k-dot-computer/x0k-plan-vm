@@ -1,0 +1,21 @@
+{
+  "source": "implementation/gallowglass/corpus-prelude-jets.md",
+  "source_hash": "b21f34993bdfed29",
+  "pipelines": [
+    {
+      "kind": "identity-tangle",
+      "input_hashes": {},
+      "config_hash": "3fbdde0919a409a6",
+      "outputs": [
+        {
+          "path": "substrate/crates/platform/gls/core/nat/jet.gls",
+          "hash": "983be3a067f642f4"
+        },
+        {
+          "path": "substrate/crates/platform/gls/core/text/jet.gls",
+          "hash": "cd7b8431c742aae1"
+        }
+      ]
+    }
+  ]
+}

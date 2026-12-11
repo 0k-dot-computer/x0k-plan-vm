@@ -1,0 +1,25 @@
+{
+  "kind": "value",
+  "note": "(<0> (0 7)) \u2014 the SPEC's Pin construction (S0(0 i) = Ei; <i>). marduk returns Pin(7). plan-vm returns Pin(App(Nat 0, Nat 7)): it reads <0> as the DIRECT Pin constructor and pins the inner-opcode spine verbatim. It does not error \u2014 it silently returns a different value, so a conformant program handed to plan-vm gets a wrong answer quietly. Pins D-001b. Note the legacy lane PASSES this vector: both lanes agree, and both are wrong.",
+  "value": [
+    "a",
+    [
+      "p",
+      [
+        "n",
+        "0"
+      ]
+    ],
+    [
+      "a",
+      [
+        "n",
+        "0"
+      ],
+      [
+        "n",
+        "7"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,139 @@
+-- Core.Text
+-- Text type and string operations.
+--
+-- Text is a builtin type encoded as A(byte_length, content_nat).
+-- This is a raw PLAN App of two Nats, NOT the GLS tagged-pair encoding.
+-- Field access and construction require the Core.Text.Prim externals,
+-- which are implemented directly in the bootstrap codegen as pre-built laws.
+--
+-- Core.Text.Prim.mk_text  : Nat → Nat → Text  — construct A(len, content)
+-- Core.Text.Prim.text_len : Text → Nat         — extract byte_length (App.fun)
+-- Core.Text.Prim.text_nat : Text → Nat         — extract content_nat (App.arg)
+--
+-- Dependencies:
+--   Core.Nat — nat_eq, nat_lt, add, mul, pred, is_zero, Eq class
+
+use Core.Nat { Eq, add, mul, sub, div_nat, mod_nat, nat_eq, nat_lt, nat_gte, pred, is_zero }
+
+external mod Core.Text.Prim {
+  mk_text  : Nat → Nat → Text
+  text_len : Text → Nat
+  text_nat : Text → Nat
+}
+
+-- text_length: number of bytes in the Text value
+let text_length : Text → Nat
+  = λ t → Core.Text.Prim.text_len t
+
+-- text_content: raw content packed as a little-endian nat
+let text_content : Text → Nat
+  = λ t → Core.Text.Prim.text_nat t
+
+-- text_is_empty: True if the text has zero bytes
+let text_is_empty : Text → Bool
+  = λ t → is_zero (Core.Text.Prim.text_len t)
+
+-- text_eq: structural equality (same byte_length and same content nat)
+let text_eq : Text → Text → Bool
+  = λ s t →
+      if nat_eq (Core.Text.Prim.text_len s) (Core.Text.Prim.text_len t)
+      then nat_eq (Core.Text.Prim.text_nat s) (Core.Text.Prim.text_nat t)
+      else False
+
+instance Eq Text {
+  eq = text_eq
+}
+
+-- pow2: 2^n (used by text_concat to shift content nats)
+let pow2 : Nat → Nat
+  = λ n → match n {
+    | 0 → 1
+    | k → mul 2 (pow2 k)
+  }
+
+-- text_concat: concatenate two Text values
+-- concat (l1,c1) (l2,c2) = (l1+l2,  c1 + c2 * 2^(l1*8))
+-- The second string's bytes are shifted left by l1 byte-positions.
+let text_concat : Text → Text → Text
+  = λ s t →
+      let ls = Core.Text.Prim.text_len s in
+      let cs = Core.Text.Prim.text_nat s in
+      let lt = Core.Text.Prim.text_len t in
+      let ct = Core.Text.Prim.text_nat t in
+      Core.Text.Prim.mk_text
+        (add ls lt)
+        (add cs (mul ct (pow2 (mul ls 8))))
+
+-- show_digit: convert 0–9 to its ASCII character as a single-byte Text
+-- ASCII digits: '0'=48, '1'=49, … '9'=57
+let show_digit : Nat → Text
+  = λ d → Core.Text.Prim.mk_text 1 (add 48 d)
+
+-- show_nat_rev: build decimal Text for n, prepending into accumulator acc.
+-- Processes digits from least-significant to most-significant, prepending
+-- each into acc so the final result is in correct (most-significant first) order.
+-- Zero arm (n < 10): trivial — renders single digit.
+-- Succ arm (n >= 10): recursive — deferred via PatVar k.
+let show_nat_rev : Nat → Text → Text
+  = λ n acc →
+      match (nat_gte n 10) {
+        | 0 → text_concat (show_digit n) acc
+        | k → show_nat_rev (div_nat n 10) (text_concat (show_digit (mod_nat n 10)) acc)
+      }
+
+-- show_nat: decimal text representation of a natural number
+let show_nat : Nat → Text
+  = λ n → show_nat_rev n ""
+
+-- Show typeclass: human-readable text representation
+class Show a {
+  show : a → Text
+}
+
+-- show_bool: "True" or "False"
+let show_bool : Bool → Text
+  = λ b → if b then "True" else "False"
+
+instance Show Bool {
+  show = show_bool
+}
+
+instance Show Nat {
+  show = show_nat
+}
+
+-- show_text: render Text by surrounding it with double quotes.
+-- Per the design principle "Show is for users", this distinguishes
+-- text values from other Showable forms in interactive surfaces
+-- (Jupyter, REPL).  No escape handling yet — embedded `"` characters
+-- would render verbatim; that's a forward-work refinement.
+let show_text : Text → Text
+  = λ t → text_concat "\"" (text_concat t "\"")
+
+instance Show Text {
+  show = show_text
+}
+
+-- Debug typeclass: developer-facing text representation
+-- Distinct from Show per spec. Initially same output for primitive types,
+-- but Debug for compound types uses constructor syntax (e.g., "Some 42")
+-- while Show uses user-friendly syntax (e.g., "Some(42)").
+class Debug a {
+  debug : a → Text
+}
+
+-- debug_nat: same as show_nat for primitive nats
+let debug_nat : Nat → Text
+  = λ n → show_nat n
+
+-- debug_bool: same as show_bool
+let debug_bool : Bool → Text
+  = λ b → if b then "True" else "False"
+
+instance Debug Nat {
+  debug = debug_nat
+}
+
+instance Debug Bool {
+  debug = debug_bool
+}

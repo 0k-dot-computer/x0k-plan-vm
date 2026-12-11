@@ -1,0 +1,50 @@
+-- A catch-all answers a one-field value in a match whose field arms are
+-- wider (the binary handler's z and m slots), at every arity.
+external mod Reaver.BPLAN {
+  add : Nat → Nat → Nat
+}
+
+type Mixed =
+  | MNone
+  | MOne Nat
+  | MTwo Nat Nat
+  | MOther Nat
+
+type Lead =
+  | LOne Nat
+  | LTwo Nat Nat
+
+-- two-field arm and `_`: a one-field value at tag 1 (m slot), tag 3 (m slot)
+let two_or_wild = λ mixed → match mixed { | MTwo left right → Reaver.BPLAN.add left right | _ → 7 }
+-- tag 0 one-field constructor (z slot)
+let lead_two_or_wild = λ lead → match lead { | LTwo left right → right | _ → 9 }
+-- an outer parameter captured into the catch-all
+let offset_wild = λ base mixed → match mixed { | MTwo left right → left | _ → Reaver.BPLAN.add base 1 }
+-- a one-field arm beside a two-field arm still answers itself
+let both = λ mixed → match mixed { | MOne one → one | MTwo left right → right | _ → 8 }
+-- no catch-all: unchanged
+let exhaustive = λ lead → match lead { | LOne one → one | LTwo left right → Reaver.BPLAN.add left right }
+
+-- three-field arm and `_` (the wide handler reduces to the binary one)
+type Wide =
+  | WOne Nat
+  | WThree Nat Nat Nat
+let three_or_wild = λ wide → match wide { | WThree first second third → third | _ → 4 }
+type Wider =
+  | VTwo Nat Nat
+  | VThree Nat Nat Nat
+let two_arm_wider_value = λ wider → match wider { | VTwo left right → right | _ → 3 }
+
+let from_one_m = two_or_wild (MOne 1)
+let from_other_m = two_or_wild (MOther 1)
+let from_none = two_or_wild MNone
+let from_two = two_or_wild (MTwo 20 3)
+let from_lead_z = lead_two_or_wild (LOne 1)
+let from_lead_two = lead_two_or_wild (LTwo 1 2)
+let from_offset = offset_wild 40 (MOne 1)
+let from_both_one = both (MOne 11)
+let from_both_other = both (MOther 11)
+let from_exhaustive = exhaustive (LOne 12)
+let from_three_one = three_or_wild (WOne 1)
+let from_three = three_or_wild (WThree 1 2 30)
+let from_wider_two = two_arm_wider_value (VTwo 1 2)

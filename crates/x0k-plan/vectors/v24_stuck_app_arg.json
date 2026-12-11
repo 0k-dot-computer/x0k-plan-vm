@@ -1,0 +1,5 @@
+{
+  "kind": "value",
+  "note": "Stuck application: the head is a bare nat, whose arity is 0 (SPEC.txt A@ = 0), so the app can never saturate. Per E[o:(f x)] = Ef; Ho(Af) only the HEAD is evaluated, and Hoa = o returns the app untouched for any arity but 1 — the argument must never be forced. legacy and plan-vm force it anyway; marduk does not. Pins D-003.",
+  "value": ["a", ["n", "0"], ["a", ["a", ["l", "2", ["n", "83"], ["n", "2"]], ["n", "cd"]], ["n", "2"]]]
+}

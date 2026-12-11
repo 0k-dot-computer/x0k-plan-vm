@@ -1,0 +1,21 @@
+{
+  "source": "implementation/gallowglass/corpus-prelude-values.md",
+  "source_hash": "4e1f4c38074f5326",
+  "pipelines": [
+    {
+      "kind": "identity-tangle",
+      "input_hashes": {},
+      "config_hash": "54903ff6820df08b",
+      "outputs": [
+        {
+          "path": "substrate/crates/platform/gls/core/json.gls",
+          "hash": "006617b77c925caa"
+        },
+        {
+          "path": "substrate/crates/platform/gls/core/nf.gls",
+          "hash": "95fa1bb95771e230"
+        }
+      ]
+    }
+  ]
+}

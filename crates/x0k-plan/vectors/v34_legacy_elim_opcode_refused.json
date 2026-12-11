@@ -1,0 +1,53 @@
+{
+ "kind": "value",
+ "comment": "D-001 made executable for the eliminator: <2> is NOT an opcode either. The six-argument legacy spine must refuse, not eliminate. Supersedes the assertion old v06/v07/v17/v18 made by accident. Same caveat as v33 on error-meaning comparison.",
+ "value": [
+  "a",
+  [
+   "a",
+   [
+    "a",
+    [
+     "a",
+     [
+      "a",
+      [
+       "a",
+       [
+        "p",
+        [
+         "n",
+         "2"
+        ]
+       ],
+       [
+        "n",
+        "b1"
+       ]
+      ],
+      [
+       "n",
+       "b2"
+      ]
+     ],
+     [
+      "n",
+      "b3"
+     ]
+    ],
+    [
+     "n",
+     "b4"
+    ]
+   ],
+   [
+    "n",
+    "b5"
+   ]
+  ],
+  [
+   "n",
+   "3"
+  ]
+ ]
+}

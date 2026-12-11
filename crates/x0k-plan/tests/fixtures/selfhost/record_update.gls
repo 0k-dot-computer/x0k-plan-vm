@@ -1,0 +1,32 @@
+-- A record update and a call with a record each mean what they say: a call
+-- takes its record in parentheses, and an update's base is a record, held
+-- by a binding, a parameter, or a local whose name a function also has.
+type Pt = { x : Nat, y : Nat }
+
+let get_x : Pt → Nat
+  = λ p → match p { | { x, y } → x }
+
+let get_y : Pt → Nat
+  = λ p → match p { | { x, y } → y }
+
+let origin : Pt
+  = { x = 0, y = 9 }
+
+-- The call, with the record in parentheses.
+let from_call : Nat
+  = get_x ({ x = 7, y = 9 })
+
+-- An update of the record a binding holds.
+let from_update : Nat
+  = get_x (origin { x = 3 })
+
+-- An update of a parameter, inside a function.
+let moved : Pt → Nat → Pt
+  = λ p n → p { x = n }
+
+let from_moved : Nat
+  = get_x (moved origin 5)
+
+-- A parameter named like a function is a record, and its update compiles.
+let from_shadow : Nat
+  = (λ get_y → match (get_y { y = 4 }) { | { x, y } → y }) origin

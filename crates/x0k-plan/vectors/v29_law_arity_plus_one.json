@@ -1,0 +1,5 @@
+{
+  "kind": "value",
+  "note": "(<0> (1 2 3 4)) — S0(1 a m b) = Ea; J(Na+1)mb. SPEC.txt says the law's arity is Na+1; reaver agrees, printing (#law 3 (self a b c) #(4)) for a=2; marduk returns Law(N(m), N(a), b) with NO +1, i.e. arity 2. plan-vm follows the spec and reaver. THIS VECTOR IS EXPECTED TO FAIL THE MARDUK LANE: it records marduk's defect, not ours. Pins D-009.",
+  "value": ["a", ["p", ["n", "0"]], ["a", ["a", ["a", ["n", "1"], ["n", "2"]], ["n", "3"]], ["n", "4"]]]
+}

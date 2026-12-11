@@ -1,0 +1,45 @@
+{
+  "source": "implementation/plan-vm/contract.md",
+  "source_hash": "c5f33344053a46ea",
+  "pipelines": [
+    {
+      "kind": "identity-tangle",
+      "input_hashes": {},
+      "config_hash": "47b671ce10c4c5ad",
+      "outputs": [
+        {
+          "path": "crates/x0k-plan/tests/contract.rs",
+          "hash": "d7ee2769928f939f"
+        },
+        {
+          "path": "crates/x0k-plan/vectors/ours/preserving_shared_law.json",
+          "hash": "d7f49e5943e6acde"
+        },
+        {
+          "path": "crates/x0k-plan/vectors/ours/seed_arity_bundle.json",
+          "hash": "8c5cbc5265eb2ace"
+        },
+        {
+          "path": "crates/x0k-plan/tests/fixtures/protocol-fixture.gls",
+          "hash": "86bd834bb61bc30e"
+        },
+        {
+          "path": "crates/x0k-plan/tests/fixtures/memo-fixture.gls",
+          "hash": "389b3c1bff166134"
+        },
+        {
+          "path": "crates/x0k-plan/vectors/identity/i01_pin_interior_forced_elsewhere.json",
+          "hash": "bd45decb1e8c3924"
+        },
+        {
+          "path": "crates/x0k-plan/vectors/identity/i02_hash_across_sharing_path.json",
+          "hash": "b4caebc8d9ce2615"
+        },
+        {
+          "path": "crates/x0k-plan/vectors/identity/i03_load_cached_seed_applied_twice.json",
+          "hash": "7a4defcfce7643be"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+@boot
+(#bind Reaver_BPLAN_add (#pin (#law 6579265 (_0 _1 _2) ((#pin 66) ((6579265 _1) _2)))))
+(#bind Reaver_BPLAN_eq (#pin (#law 28997 (_0 _1 _2) ((#pin 66) ((28997 _1) _2)))))
+(#bind Compiler_go (#law 28519 (_0 _1 _2) ((#pin 66) ((((((1835625541 (#pin (#law 0 (_0 _1) _1))) (#pin (#law 0 (_0 _1) _1))) (#pin (#law 0 (_0 _1) _1))) ((#pin (#law 98 (_0 _1) ((Reaver_BPLAN_add _1) 1))) ((Reaver_BPLAN_add _1) _2))) ((#pin (#law 30759254273582812448642002791 (_0 _1 _2) _1)) _2)) ((Reaver_BPLAN_eq _1) 0)))))
+(#bind Compiler_main ((Compiler_go 5) 10))

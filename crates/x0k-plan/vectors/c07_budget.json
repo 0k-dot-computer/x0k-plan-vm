@@ -1,0 +1,10 @@
+{
+ "kind": "cog",
+ "module": "Eff",
+ "entry": "prog",
+ "budget": 7,
+ "source": "external mod Core.PLAN {\n  inc : Nat \u2192 Nat\n}\n\neff Oracle {\n  ask : Nat \u2192 Nat\n}\n\nlet prog : Nat \u2192 Nat\n  = fn budget \u2192 (a1 \u2190 ask budget in pure a1)\n",
+ "results": [
+  5
+ ]
+}

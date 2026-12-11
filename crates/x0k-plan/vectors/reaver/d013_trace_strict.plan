@@ -1,0 +1,2 @@
+@boot
+(Trace ((#pin "B") ("Trace" ((#pin 42) 0) 5)) 0)

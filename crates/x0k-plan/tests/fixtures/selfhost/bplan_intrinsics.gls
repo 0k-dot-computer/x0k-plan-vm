@@ -1,0 +1,26 @@
+-- Reaver.BPLAN — every intrinsic a source can declare, applied once.
+-- `mod` and `type` are keywords, so no source can name those two; `trace`
+-- is left out because it prints. Before divergence 15 the self-hosted compiler lowered only
+-- add/sub/mul/div/eq/bex/lsh/rsh/seq, so loading this
+-- module answered `S: unknown outer opcode <nat of "Reaver.BPLAN.dec">`.
+external mod Reaver.BPLAN {
+  add   : Nat → Nat → Nat
+  dec   : Nat → Nat
+  cmp   : Nat → Nat → Nat
+  isPin : Nat → Nat
+  isLaw : Nat → Nat
+  isApp : Nat → Nat
+  isNat : Nat → Nat
+  hd    : Nat → Nat
+  sz    : Nat → Nat
+  unpin : Nat → Nat
+}
+
+let dec_8      : Nat = dec 8
+let cmp_3_5    : Nat = cmp 3 5
+let cmp_5_3    : Nat = cmp 5 3
+let nat_is_nat : Nat = isNat 4
+let app_is_app : Nat = isApp (add 1)
+let spine_size : Nat = sz (add 1)
+let head_pin   : Nat = isPin (hd (add 1))
+let inner_law  : Nat = isLaw (unpin add)

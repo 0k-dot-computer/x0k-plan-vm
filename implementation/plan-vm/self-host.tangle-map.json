@@ -1,0 +1,29 @@
+{
+  "source": "implementation/plan-vm/self-host.md",
+  "source_hash": "25aa502eb681f2b0",
+  "pipelines": [
+    {
+      "kind": "identity-tangle",
+      "input_hashes": {},
+      "config_hash": "c3f3b46e1fea5df6",
+      "outputs": [
+        {
+          "path": "crates/x0k-plan/src/selfhost.rs",
+          "hash": "c48e733bd05e6699"
+        },
+        {
+          "path": "crates/x0k-plan/src/selfhost/parsed.rs",
+          "hash": "559529a079c557c8"
+        },
+        {
+          "path": "crates/x0k-plan/src/selfhost/module_gate_tests.rs",
+          "hash": "5a6b865947dfc096"
+        },
+        {
+          "path": "crates/x0k-plan/src/bin/compile_profile.rs",
+          "hash": "e5525a9b5f5bf2fb"
+        }
+      ]
+    }
+  ]
+}

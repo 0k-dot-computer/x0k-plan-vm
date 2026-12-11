@@ -1,0 +1,29 @@
+{
+  "source": "implementation/plan-vm/embedding.md",
+  "source_hash": "c4a21d1aed0da304",
+  "pipelines": [
+    {
+      "kind": "identity-tangle",
+      "input_hashes": {},
+      "config_hash": "cf43620b2939a2e1",
+      "outputs": [
+        {
+          "path": "crates/x0k-plan/src/embed.rs",
+          "hash": "fe14c4b2dfe4a42f"
+        },
+        {
+          "path": "crates/x0k-plan/tests/embedding.rs",
+          "hash": "7c92c3bc7f06fc91"
+        },
+        {
+          "path": "crates/x0k-plan/examples/journal_and_edges.rs",
+          "hash": "74d17cd6ea5b5e84"
+        },
+        {
+          "path": "crates/x0k-plan/tests/embedding_example.rs",
+          "hash": "d471556b7b80cc0e"
+        }
+      ]
+    }
+  ]
+}

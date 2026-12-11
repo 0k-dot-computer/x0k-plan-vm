@@ -1,0 +1,25 @@
+{
+ "kind": "value",
+ "comment": "D-018: RPLAN op 82 must REFUSE, not answer. Until 2026-08-26 this returned 0 \u2014 a program asking Now for the clock got 0 and carried on computing with an invented number. marduk refuses the same opcode (NotImplementedError: RPLAN op 82 ... not yet wired), so the silent 0 was a live divergence that the corpus never caught because nothing exercised the opcode. Both lanes must now error.",
+ "value": [
+  "a",
+  [
+   "p",
+   [
+    "n",
+    "52"
+   ]
+  ],
+  [
+   "a",
+   [
+    "n",
+    "776f4e"
+   ],
+   [
+    "n",
+    "0"
+   ]
+  ]
+ ]
+}

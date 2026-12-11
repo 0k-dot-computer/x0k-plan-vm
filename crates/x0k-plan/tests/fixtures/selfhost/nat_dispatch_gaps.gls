@@ -1,0 +1,64 @@
+-- A nat dispatch whose arm tags skip a value answers by tag, not by
+-- position: a gap after the first arm (literals, nullary constructors
+-- between field-bearing ones, the bare tags a wide match re-dispatches).
+external mod Reaver.BPLAN {
+  add : Nat → Nat → Nat
+}
+
+-- nat literals: a gap after 0, a gap before the last, no catch-all
+let lit = λ n → match n { | 0 → 10 | 2 → 12 | 3 → 13 | _ → 9 }
+let lit_tail = λ n → match n { | 0 → 10 | 1 → 11 | 4 → 14 | _ → 9 }
+let lit_none = λ n → match n { | 1 → 11 | 3 → 13 | 6 → 16 }
+-- an outer parameter captured across the gap levels
+let lit_capture = λ base n → match n { | 0 → base | 3 → Reaver.BPLAN.add base 3 | _ → Reaver.BPLAN.add base 9 }
+
+-- a nullary type: arms with a gap, with and without a catch-all
+type Col =
+  | Red
+  | Green
+  | Blue
+  | Gold
+let col = λ c → match c { | Red → 1 | Blue → 3 | Gold → 4 }
+let col_wild = λ c → match c { | Red → 1 | Blue → 3 | Gold → 4 | _ → 9 }
+
+-- nullary arms whose siblings between them carry fields
+type Step =
+  | SPair Nat Nat
+  | SStop
+  | SMore Nat Nat
+  | SSkip
+  | SDone
+let step = λ s → match s { | SPair a b → b | SStop → 1 | SMore a b → a | SSkip → 3 | SDone → 4 }
+
+-- a match with a three-field arm re-dispatches one-field values on their
+-- bare tags, which have gaps
+type Wide =
+  | WZero Nat
+  | WTri Nat Nat Nat
+  | WTwo Nat
+  | WTri2 Nat Nat Nat
+  | WFive Nat
+let wide = λ w → match w { | WZero a → 0 | WTri a b c → c | WTwo a → 2 | WTri2 a b c → 3 | WFive a → 5 }
+
+let from_lit_1 = lit 1
+let from_lit_2 = lit 2
+let from_lit_3 = lit 3
+let from_lit_4 = lit 4
+let from_lit_tail_2 = lit_tail 2
+let from_lit_tail_4 = lit_tail 4
+let from_lit_tail_5 = lit_tail 5
+let from_lit_none_3 = lit_none 3
+let from_lit_none_6 = lit_none 6
+let from_lit_capture_3 = lit_capture 40 3
+let from_lit_capture_2 = lit_capture 40 2
+let from_col_blue = col Blue
+let from_col_gold = col Gold
+let from_col_wild_green = col_wild Green
+let from_col_wild_blue = col_wild Blue
+let from_col_wild_gold = col_wild Gold
+let from_step_skip = step SSkip
+let from_step_done = step SDone
+let from_step_more = step (SMore 22 0)
+let from_wide_five = wide (WFive 9)
+let from_wide_two = wide (WTwo 9)
+let from_wide_tri2 = wide (WTri2 1 2 3)

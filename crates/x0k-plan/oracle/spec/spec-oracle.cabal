@@ -1,0 +1,28 @@
+cabal-version: 2.4
+name:          spec-oracle
+version:       0.1.0.0
+license:       MIT
+license-file:  LICENSE
+
+-- The PLAN specification's reference interpreter, spec/Plan.hs (copied in
+-- from the pinned plan bundle by the flake's `specOracle`), under
+-- SpecOracle.hs's protocol main, which takes the protocol's JSON from
+-- ../OracleJson.hs.
+executable spec-oracle
+  main-is:          SpecOracle.hs
+  hs-source-dirs:   src
+  default-language: Haskell2010
+  -- Plan.hs's `judge` writes a pattern type signature (`res::Val`).
+  default-extensions: ScopedTypeVariables
+  -- As reaver-oracle's: -fno-omit-yields keeps a non-allocating loop
+  -- interruptible by the per-case timeout, and -K/-M turn runaway recursion
+  -- and heap into refusals.
+  ghc-options:      -O1 -fno-omit-yields -rtsopts "-with-rtsopts=-K1g -M8g"
+
+  other-modules:
+      OracleJson
+    , Plan
+
+  build-depends:
+      base
+    , containers

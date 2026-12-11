@@ -1,0 +1,5 @@
+{
+  "kind": "value",
+  "comment": "Pins the seed-format P(1) dedup artifact: sibling laws share one (MkPin 1) row (CPython id() reuse in seed.py), nested laws get one row per nesting depth. Two sibling laws at depth 0 plus a law nested (quoted) inside a body at depth 1.",
+  "value": ["a", ["a", ["l", "2", ["n", "0"], ["n", "1"]], ["l", "1", ["n", "0"], ["a", ["n", "0"], ["l", "1", ["n", "6e"], ["n", "1"]]]]], ["n", "7"]]
+}

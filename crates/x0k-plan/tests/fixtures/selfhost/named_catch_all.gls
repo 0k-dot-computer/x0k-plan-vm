@@ -1,0 +1,26 @@
+-- A named catch-all in a constructor match binds the whole scrutinee:
+-- beside two-field, one-field and nullary arms, with a capture, nested, and
+-- over a scrutinee that is an expression rather than a name.
+type Shape =
+  | WOne Nat
+  | WTwo Nat Nat
+  | WOther Nat
+  | WNone
+
+let pick = λ value → match value { | WTwo left right → right | other → match other { | WOne one → one | _ → 5 } }
+let unary = λ value → match value { | WOne one → one | other → match other { | WTwo left right → left | _ → 6 } }
+let nullary = λ value → match value { | WNone → 1 | other → match other { | WOther one → one | _ → 2 } }
+let captured = λ base value → match value { | WTwo left right → left | other → match other { | WNone → base | _ → 3 } }
+let nested = λ value → match value { | WNone → 0 | outer → match outer { | WOne one → one | inner → match inner { | WTwo left right → right | _ → 4 } } }
+
+let from_pick = pick (WOne 3)
+let from_pick_arm = pick (WTwo 1 2)
+let from_pick_miss = pick (WOther 1)
+let from_unary = unary (WTwo 8 9)
+let from_unary_miss = unary (WOther 1)
+let from_nullary = nullary (WOther 7)
+let from_nullary_arm = nullary WNone
+let from_captured = captured 40 WNone
+let from_nested = nested (WTwo 1 2)
+let from_nested_one = nested (WOne 5)
+let from_expression = match (WTwo 4 5) { | WOne one → one | whole → pick whole }

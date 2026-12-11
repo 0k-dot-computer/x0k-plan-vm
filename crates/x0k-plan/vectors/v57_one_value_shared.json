@@ -1,0 +1,55 @@
+{
+ "kind": "value",
+ "note": "(9 (5 <{2 'ab' (0 1 2)}>) (5 <{2 'ab' (0 1 2)}>)) with the one (5 <...>) node referenced twice. Clause S3: v58 spells the same value with the subtree written out twice. The two have different Preserving seeds and one canonical seed, so one pin.",
+ "value": [
+  "a",
+  [
+   "a",
+   [
+    "n",
+    "9"
+   ],
+   [
+    "a!",
+    0,
+    [
+     "n",
+     "5"
+    ],
+    [
+     "p",
+     [
+      "l",
+      "2",
+      [
+       "n",
+       "6162"
+      ],
+      [
+       "a",
+       [
+        "a",
+        [
+         "n",
+         "0"
+        ],
+        [
+         "n",
+         "1"
+        ]
+       ],
+       [
+        "n",
+        "2"
+       ]
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "r",
+   0
+  ]
+ ]
+}

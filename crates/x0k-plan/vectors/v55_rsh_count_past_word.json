@@ -1,0 +1,32 @@
+{
+ "kind": "value",
+ "note": "(<66> (Rsh 5 2^64)): a right shift by a count past a machine word answers 0, since no natural is 2^64 bits wide (contract P3; D-036, ruled 2026-10-04). reaver answers 0 as well.",
+ "value": [
+  "a",
+  [
+   "p",
+   [
+    "n",
+    "42"
+   ]
+  ],
+  [
+   "a",
+   [
+    "a",
+    [
+     "n",
+     "687352"
+    ],
+    [
+     "n",
+     "5"
+    ]
+   ],
+   [
+    "n",
+    "10000000000000000"
+   ]
+  ]
+ ]
+}

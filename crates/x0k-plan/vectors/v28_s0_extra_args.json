@@ -1,0 +1,2 @@
+{"kind":"value","note":"(<0> (0 7 9)) — S0(0 i) takes exactly ONE argument. Does an over-applied inner opcode error, or are extra args ignored?",
+ "value":["a",["p",["n","0"]],["a",["a",["n","0"],["n","7"]],["n","9"]]]}

@@ -1,0 +1,5 @@
+{
+  "kind": "value",
+  "note": "(<66> (Law 0 3 4)) — BPLAN Law with arity argument 0. reaver returns a law of arity 1 (L (nat a + 1) m b), executed as (#law 3 (self a) #(4)); marduk raises 'BPLAN Law: arity 0 is not a law' because its _bp_law uses N(a) with no +1 — the SAME missing increment as D-009, on the op-66 path. plan-vm follows reaver and the spec. EXPECTED TO FAIL THE MARDUK LANE: it records marduk's defect. Pins D-008.",
+  "value": ["a", ["p", ["n", "42"]], ["a", ["a", ["a", ["n", "77614c"], ["n", "0"]], ["n", "3"]], ["n", "4"]]]
+}

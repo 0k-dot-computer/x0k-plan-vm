@@ -1,0 +1,5 @@
+{
+  "kind": "value",
+  "note": "(<66> (IsLaw 5 9)) — a named BPLAN op given two arguments where its clause takes one. reaver errors at Plan.hs:473 ('no primop', the catch-all after every exact-list clause), executed; marduk errors likewise. plan-vm used to index args and ignore the surplus for every op except Law and Elim, on a note describing the LEGACY reference. Pins D-008.",
+  "value": ["a", ["p", ["n", "42"]], ["a", ["a", ["n", "77614c7349"], ["n", "5"]], ["n", "9"]]]
+}

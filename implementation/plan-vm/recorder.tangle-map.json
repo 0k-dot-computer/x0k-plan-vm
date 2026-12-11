@@ -1,0 +1,21 @@
+{
+  "source": "implementation/plan-vm/recorder.md",
+  "source_hash": "630eaff6e2c88ae1",
+  "pipelines": [
+    {
+      "kind": "identity-tangle",
+      "input_hashes": {},
+      "config_hash": "8adb6a765a18c4c8",
+      "outputs": [
+        {
+          "path": "crates/x0k-plan/src/recorder.rs",
+          "hash": "7a2d62fba5522e46"
+        },
+        {
+          "path": "quarantine/x0k-vm-host/tests/recorder_detail.rs",
+          "hash": "627a054a8896ee44"
+        }
+      ]
+    }
+  ]
+}

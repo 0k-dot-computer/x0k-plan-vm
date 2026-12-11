@@ -1,0 +1,11 @@
+{
+ "kind": "cog",
+ "module": "Eff",
+ "entry": "prog",
+ "budget": null,
+ "source": "external mod Core.PLAN {\n  inc : Nat \u2192 Nat\n}\n\neff Oracle {\n  ask : Nat \u2192 Nat\n}\n\ntype Shape =\n  | Circle Nat\n  | Square Nat\n\nlet pick : Shape \u2192 Nat\n  = fn s \u2192 match s {\n      | Circle rr \u2192 pure rr\n      | Square rr \u2192 (x1 \u2190 ask rr in pure x1)\n    }\n\nlet prog : Nat\n  = aa \u2190 ask 7 in pick (Square aa)\n",
+ "results": [
+  3,
+  11
+ ]
+}

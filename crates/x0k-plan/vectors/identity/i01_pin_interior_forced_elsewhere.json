@@ -1,0 +1,19 @@
+{
+  "kind": "value",
+  "comment": "D-022 (ruled, operator, 2026-09-26). V = (7 (<0> (0 (9 T))) T), T = (<{1 i 1}> 4) shared. S0 wraps (9 T) at WHNF, so the pin's interior holds the node V's last argument holds. Forcing T through that outside reference must change neither the pin's id nor any seed bytes; the reduced twin <(9 4)> is a different pin.",
+  "value": ["a",
+    ["a", ["n", "7"],
+      ["a", ["p", ["n", "0"]],
+        ["a", ["n", "0"],
+          ["a", ["n", "9"],
+            ["a!", 1, ["p", ["l", "1", ["n", "69"], ["n", "1"]]], ["n", "4"]]]]]],
+    ["r", 1]],
+  "identity": {
+    "reduced_twin": ["p", ["a", ["n", "9"], ["n", "4"]]],
+    "pin_id": "0fcf52d94657f0587a33387e94f8a855df39776d8bd9c06b1b2e08065e9bf4e0",
+    "pin_seed_hex": "0100000000000000000000000000000000000000000000000400000000000000080000000000000009016904a2ece9f22544331955b80000",
+    "value_seed_hex": "01000000000000000000000000000000000000000000000006000000000000000c00000000000000070009016904a2448acb4c6a12aedc9cad74ef1b42e30600",
+    "reduced_twin_pin_id": "1292e9c0d75da2c2a210622640497fbacf16e1c1108eaeb662af44c6c9d78fdf",
+    "interior_data": "[\"a\",[\"n\",\"9\"],[\"n\",\"4\"]]"
+  }
+}

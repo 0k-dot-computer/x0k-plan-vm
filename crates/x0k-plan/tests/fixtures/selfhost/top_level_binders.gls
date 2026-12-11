@@ -1,0 +1,46 @@
+-- A name a binder introduces at top level, where there is no slot to put
+-- it: `let x = … in`, and a `match` arm's variable. The self-hosted
+-- compiler bound each as a global and tagged every reference with the bare
+-- name, a symbol no module binds, so before divergence 18 this module did
+-- not load: `unbound symbol: fx` (third-party/gallowglass/FORK.md,
+-- divergence 18). SCI's judgment.gls has one: a case whose body is
+-- `let f = str_field k_frame (ask_of c_qset) in …`.
+external mod Reaver.BPLAN {
+  add : Nat → Nat → Nat
+}
+
+let idn : Nat → Nat = λ n → n
+
+-- An application, used twice.
+let from_app : Nat
+  = let fx = idn 3 in
+    Reaver.BPLAN.add fx fx
+
+-- A law, applied.
+let from_law : Nat
+  = let fx = λ x → Reaver.BPLAN.add x 1 in
+    fx 4
+
+-- A module binding under another name.
+let from_global : Nat
+  = let fx = idn in
+    fx 9
+
+-- A nat, which always worked.
+let from_nat : Nat
+  = let fx = 20 in
+    Reaver.BPLAN.add fx 1
+
+-- Referenced from inside a law: the application must arrive as a constant,
+-- or its 3 reads as slot 3.
+let under_lambda : Nat → Nat
+  = let fx = idn 3 in
+    λ x → Reaver.BPLAN.add x fx
+
+let from_under : Nat = under_lambda 4
+
+-- A match arm's variable at top level.
+let from_match : Nat
+  = match (idn 5) {
+      | v → Reaver.BPLAN.add v 1
+    }

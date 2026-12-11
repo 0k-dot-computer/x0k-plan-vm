@@ -1,0 +1,20 @@
+-- Text escapes — each one bootstrap/lexer.py::_unescape reads, in a text
+-- literal, measured by its content nat. The self-hosted lexer used to read
+-- every `\c` as the byte `c`, so before divergence 16 `newline` answered 110
+-- (`n`) where the Python lane answers 10 (third-party/gallowglass/FORK.md,
+-- divergence 16).
+external mod Core.Text.Prim {
+  text_len : Text → Nat
+  text_nat : Text → Nat
+}
+
+let newline   : Nat = text_nat "\n"
+let tab       : Nat = text_nat "\t"
+let carriage  : Nat = text_nat "\r"
+let nul       : Nat = text_nat "\0"
+let nul_len   : Nat = text_len "\0"
+let backslash : Nat = text_nat "\\"
+let quote     : Nat = text_nat "\""
+let hex_a     : Nat = text_nat "\x41"
+let hex_len   : Nat = text_len "\x41\x7e"
+let embedded  : Nat = text_nat "a\nb"

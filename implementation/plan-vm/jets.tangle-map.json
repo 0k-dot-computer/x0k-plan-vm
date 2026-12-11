@@ -1,0 +1,17 @@
+{
+  "source": "implementation/plan-vm/jets.md",
+  "source_hash": "f4277d4ad9aee90c",
+  "pipelines": [
+    {
+      "kind": "identity-tangle",
+      "input_hashes": {},
+      "config_hash": "8004c9c206ac0e69",
+      "outputs": [
+        {
+          "path": "crates/x0k-plan/src/jets.rs",
+          "hash": "45a0ebfd2c81ee7d"
+        }
+      ]
+    }
+  ]
+}

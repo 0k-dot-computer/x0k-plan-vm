@@ -1,0 +1,27 @@
+-- `run` and `pure` are names wherever the Python bootstrap reads names:
+-- parameters, lets, arm binders, field binders, arguments and a bare head.
+-- Followed by an expression at the head they keep the keyword form.
+external mod Reaver.BPLAN {
+  add : Nat → Nat → Nat
+}
+
+-- the minimal pair FORK.md recorded (7758aee0)
+let probe_param : Nat → {} Nat = fn run → run
+let probe_let : Nat → {} Nat = fn x → let run = x in run
+let pure_param = λ pure → Reaver.BPLAN.add pure 1
+let twice = λ f x → f (f x)
+let as_argument = λ run → twice run 3
+let as_head = λ run → run 7
+type Box =
+  | Box Nat
+
+eff Echo { echo : Nat → Nat }
+
+let from_param = probe_param 41
+let from_let = probe_let 42
+let from_pure_param = pure_param 2
+let from_argument = as_argument (λ n → Reaver.BPLAN.add n 10)
+let from_head = as_head (λ n → Reaver.BPLAN.add n 1)
+let from_arm = match 5 { | 0 → 0 | pure → Reaver.BPLAN.add pure 100 }
+let from_field = match (Box 6) { | Box run → run }
+let from_keyword = run (handle (pure 9) { | return v → v | echo nn kk → kk nn })

@@ -1,0 +1,11 @@
+{
+ "kind": "cog",
+ "module": "Eff",
+ "entry": "kstep",
+ "budget": null,
+ "source": "external mod Core.PLAN {\n  inc : Nat \u2192 Nat\n}\n\neff Oracle {\n  ask : Nat \u2192 Nat\n}\n\neff Tool {\n  call : Nat \u2192 Nat\n}\n\nlet kstep : Nat\n  = c0 \u2190 ask 7 in\n    c1 \u2190 call c0 in\n    pure (Core.PLAN.inc c1)\n",
+ "results": [
+  5,
+  9
+ ]
+}

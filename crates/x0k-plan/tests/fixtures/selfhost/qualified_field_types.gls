@@ -1,0 +1,24 @@
+-- A qualified type in a constructor field is one field, as the Python
+-- bootstrap reads it: `Done Probe.Lib.Box` declares one field, not the
+-- five tokens it is spelled with.
+external mod Reaver.BPLAN {
+  add : Nat → Nat → Nat
+}
+
+type Step =
+  | Done Probe.Lib.Box
+  | Both Core.Nat.Nat Nat
+  | Wrapped (Probe.Lib.Box) Probe.Lib.Box
+  | Stop
+
+let unwrap = λ s → match s {
+  | Done x → x
+  | Both a b → Reaver.BPLAN.add a b
+  | Wrapped a b → Reaver.BPLAN.add (Reaver.BPLAN.add a b) 100
+  | Stop → 1
+}
+
+let from_done = unwrap (Done 7)
+let from_both = unwrap (Both 3 4)
+let from_wrapped = unwrap (Wrapped 5 6)
+let from_stop = unwrap Stop

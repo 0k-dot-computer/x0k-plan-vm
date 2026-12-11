@@ -1,0 +1,42 @@
+{
+ "kind": "value",
+ "comment": "D-013 regression: BPLAN Trace must EVALUATE its first argument. Until 2026-08-26 prim_eager_count(\"Trace\") was 0 and dispatch_prim special-cased Trace to return args[1] without touching args[0] \u2014 alone among the prims \u2014 so this returned 5 where legacy, marduk AND reaver all error. Trace prints the argument it is handed, so it cannot be lazy in it. Both lanes must now error on the unknown outer opcode 42.",
+ "value": [
+  "a",
+  [
+   "p",
+   [
+    "n",
+    "42"
+   ]
+  ],
+  [
+   "a",
+   [
+    "a",
+    [
+     "n",
+     "6563617254"
+    ],
+    [
+     "a",
+     [
+      "p",
+      [
+       "n",
+       "2a"
+      ]
+     ],
+     [
+      "n",
+      "0"
+     ]
+    ]
+   ],
+   [
+    "n",
+    "5"
+   ]
+  ]
+ ]
+}

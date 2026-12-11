@@ -1,0 +1,21 @@
+{
+  "source": "implementation/gallowglass/fixed-point.md",
+  "source_hash": "09a321a1d95b4efd",
+  "pipelines": [
+    {
+      "kind": "identity-tangle",
+      "input_hashes": {},
+      "config_hash": "31fffdb401294873",
+      "outputs": [
+        {
+          "path": "substrate/crates/platform/gls/lib/fixed-point.gls",
+          "hash": "8646c368359789ac"
+        },
+        {
+          "path": "substrate/crates/platform/gls/core/fixed.gls",
+          "hash": "4e29d29c78186229"
+        }
+      ]
+    }
+  ]
+}

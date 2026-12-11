@@ -1,0 +1,3 @@
+@boot
+(#bind omega (#pin (#law "omega" (omega x) (omega x))))
+(Trace ((#pin "B") ("Seq" (0 (omega 0)) 42)) 0)

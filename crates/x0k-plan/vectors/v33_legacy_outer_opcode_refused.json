@@ -1,0 +1,32 @@
+{
+ "kind": "value",
+ "comment": "D-001 made executable: <1> is NOT an opcode. SPEC.txt defines S only for outer opcode 0, so X[<1> x] = Ex; S1x has no rule and must refuse. Supersedes the assertion the old v05_op_law made by accident. NOTE: the harness treats 'both lanes error' as agreement without comparing error MEANING \u2014 this vector pins refusal, not a shared diagnosis.",
+ "value": [
+  "a",
+  [
+   "a",
+   [
+    "a",
+    [
+     "p",
+     [
+      "n",
+      "1"
+     ]
+    ],
+    [
+     "n",
+     "5"
+    ]
+   ],
+   [
+    "n",
+    "2"
+   ]
+  ],
+  [
+   "n",
+   "1"
+  ]
+ ]
+}

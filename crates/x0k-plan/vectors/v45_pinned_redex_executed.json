@@ -1,0 +1,5 @@
+{
+  "kind": "value",
+  "note": "A pin literal whose interior is a redex that reduces to a law, applied: (<({2 0 1} {1 0 0xb6} 0)> 5). X[<{a m b}>, e] needs the pin to hold a law, and SPEC.txt has no rule that evaluates a pin's interior before X dispatches, so the spec reading refuses; an engine that forces the interior on demand runs the law and answers 0xb6. Not reachable by evaluation, since S0(0 i) evaluates i first: only the codec builds it. The half of D-031(b) that is not read-back. Since D-034 (2026-10-03) the pin does not decode at all, so neither reading runs: the frozen record holds the decode refusal, RedexPin. reaver and Plan.hs still answer 182, which is beyond SPEC.txt.",
+  "value": ["a", ["p", ["a", ["a", ["l", "2", ["n", "0"], ["n", "1"]], ["l", "1", ["n", "0"], ["n", "b6"]]], ["n", "0"]]], ["n", "5"]]
+}

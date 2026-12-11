@@ -1,0 +1,52 @@
+-- run over an operation no handler answers refuses, naming the operation's
+-- tag: its index in eff declaration order. ask is tag 0, tell tag 1, the
+-- eight Pad operations tags 2 to 9, and note tag 10.
+external mod Reaver.BPLAN {
+  add : Nat → Nat → Nat
+}
+
+eff Ask {
+  ask : Nat → Nat
+}
+
+eff Tell {
+  tell : Nat → Nat
+}
+
+eff Pad {
+  pad2 : Nat → Nat
+  pad3 : Nat → Nat
+  pad4 : Nat → Nat
+  pad5 : Nat → Nat
+  pad6 : Nat → Nat
+  pad7 : Nat → Nat
+  pad8 : Nat → Nat
+  pad9 : Nat → Nat
+}
+
+eff Note {
+  note : Nat → Nat
+}
+
+-- No handler at all: ask reaches run's dispatch.
+let lone_ask : Nat
+  = run (x <- ask 1 in pure x)
+
+-- The handler names ask only, so tell passes through it to run's dispatch.
+let passed_tell : Nat
+  = run (handle (x <- tell 1 in y <- ask 2 in pure (Reaver.BPLAN.add x y)) {
+      | return x → x
+      | ask n k → k 10
+    })
+
+-- A two-digit tag, its last digit zero.
+let lone_note : Nat
+  = run (x <- note 1 in pure x)
+
+-- Every operation answered: run answers the value.
+let answered : Nat
+  = run (handle (x <- note 1 in y <- ask 2 in pure (Reaver.BPLAN.add x y)) {
+      | return x → x
+      | note n k → k 100
+      | ask n k → k 10
+    })

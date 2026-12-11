@@ -1,0 +1,41 @@
+{
+  "source": "implementation/plan-vm/machine.md",
+  "source_hash": "9dbd0ddad148859a",
+  "pipelines": [
+    {
+      "kind": "identity-tangle",
+      "input_hashes": {},
+      "config_hash": "2d6a68aa670eec5f",
+      "outputs": [
+        {
+          "path": "crates/x0k-plan/src/value.rs",
+          "hash": "c703eaeb559480b7"
+        },
+        {
+          "path": "crates/x0k-plan/tests/sharing_walks.rs",
+          "hash": "f72a240acf1b385a"
+        },
+        {
+          "path": "crates/x0k-plan/src/eval.rs",
+          "hash": "9668455e9140eba5"
+        },
+        {
+          "path": "crates/x0k-plan/src/bin/law_profile.rs",
+          "hash": "5cd1a7c108ed1dd5"
+        },
+        {
+          "path": "crates/x0k-plan/src/eval_bplan.rs",
+          "hash": "c2d005aaf18d3e36"
+        },
+        {
+          "path": "crates/x0k-plan/tests/throw_try.rs",
+          "hash": "e2601f7a5e4490ee"
+        },
+        {
+          "path": "crates/x0k-plan/src/eval_seam.rs",
+          "hash": "5179c6a68f6c8ea2"
+        }
+      ]
+    }
+  ]
+}

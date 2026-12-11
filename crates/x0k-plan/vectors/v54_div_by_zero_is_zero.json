@@ -1,0 +1,32 @@
+{
+ "kind": "value",
+ "note": "(<66> (Div 7 0)): a zero divisor answers 0 (contract P1, the table in the primitive section; D-029, ruled). reaver raises a Haskell divide-by-zero exception, which no PLAN program can catch, so the reaver lane disagrees here by ruling. Until this vector no corpus record exercised D-029.",
+ "value": [
+  "a",
+  [
+   "p",
+   [
+    "n",
+    "42"
+   ]
+  ],
+  [
+   "a",
+   [
+    "a",
+    [
+     "n",
+     "766944"
+    ],
+    [
+     "n",
+     "7"
+    ]
+   ],
+   [
+    "n",
+    "0"
+   ]
+  ]
+ ]
+}

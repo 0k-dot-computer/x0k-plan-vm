@@ -1,0 +1,39 @@
+{
+ "kind": "value",
+ "comment": "D-020: x0k deliberately extends BPLAN with bounded fixed-point primitives. plan-vm constructs the canonical value (0 0 15 1); the three pinned upstream evaluators refuse the unknown Fixed operation, establishing that this is an x0k extension rather than an upstream-conformance claim.",
+ "value": [
+  "a",
+  [
+   "p",
+   [
+    "n",
+    "42"
+   ]
+  ],
+  [
+   "a",
+   [
+    "a",
+    [
+     "a",
+     [
+      "n",
+      "6465786946"
+     ],
+     [
+      "n",
+      "0"
+     ]
+    ],
+    [
+     "n",
+     "f"
+    ]
+   ],
+   [
+    "n",
+    "1"
+   ]
+  ]
+ ]
+}

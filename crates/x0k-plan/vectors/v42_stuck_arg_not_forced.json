@@ -1,0 +1,5 @@
+{
+  "kind": "value",
+  "note": "S0(2 p l a z m o) over the stuck application (0 BAD), BAD being v41's refusing term. E[o:(f x)] = Ef; Ho(Af) evaluates the head only and Hoa = o returns the application untouched, so the a-branch {2 0 0xb3} receives BAD unforced and ignores it: 0xb3 (179) unless an engine forces a stuck application's argument. The answer is a nat, so no read-back forcing can hide what E did. Pins the restated D-003.",
+  "value": ["a", ["p", ["n", "0"]], ["a", ["a", ["a", ["a", ["a", ["a", ["n", "2"], ["l", "1", ["n", "0"], ["n", "b1"]]], ["l", "3", ["n", "0"], ["n", "b2"]]], ["l", "2", ["n", "0"], ["n", "b3"]]], ["n", "b4"]], ["l", "1", ["n", "0"], ["n", "b5"]]], ["a", ["n", "0"], ["a", ["p", ["a", ["n", "0"], ["n", "1"]]], ["n", "2"]]]]]
+}

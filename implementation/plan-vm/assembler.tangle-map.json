@@ -1,0 +1,17 @@
+{
+  "source": "implementation/plan-vm/assembler.md",
+  "source_hash": "0a46c698e88c3b9f",
+  "pipelines": [
+    {
+      "kind": "identity-tangle",
+      "input_hashes": {},
+      "config_hash": "7db2dea81acad1dc",
+      "outputs": [
+        {
+          "path": "crates/x0k-plan/src/assembler.rs",
+          "hash": "f0b76c0750424acb"
+        }
+      ]
+    }
+  ]
+}

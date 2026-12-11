@@ -1,0 +1,11 @@
+{
+ "vector": "v33_legacy_outer_opcode_refused",
+ "kind": "value",
+ "expect": {
+  "canonical_seed": {"error":"PinOneSpine"},
+  "error": "UnknownOuterOpcode: 1",
+  "pin_id": {"error":"PinOneSpine"},
+  "resave": {"error":"PinOneSpine"},
+  "seed": {"error":"PinOneSpine"}
+ }
+}

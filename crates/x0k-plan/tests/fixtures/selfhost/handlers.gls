@@ -1,0 +1,126 @@
+-- An operation a handler does not name passes through it: to an outer
+-- handler, or out of the program as the host's stop, and the computation
+-- resumes after the answer. Ask is declared first, so ask is tag 0 and tell
+-- tag 1.
+external mod Reaver.BPLAN {
+  add : Nat → Nat → Nat
+}
+
+type Step =
+  | Done Nat
+  | Request Nat Nat (⊤ → Nat → Step)
+
+eff Ask {
+  ask : Nat → Nat
+}
+
+eff Tell {
+  tell : Nat → Nat
+}
+
+let asker : Nat → {Ask | r} Nat
+  = λ n → (x <- ask n in pure x)
+
+let both : Nat → {Ask, Tell | r} Nat
+  = λ n → (x <- tell n in y <- ask n in pure (Reaver.BPLAN.add x y))
+
+-- One handler, one operation: ask answers 7.
+let simple : Nat
+  = run (handle (asker 5) {
+      | return x → x
+      | ask n k → k 7
+    })
+
+-- The inner handler names ask only; tell reaches the outer handler, and
+-- the computation resumes after it: 5 + 10.
+let nested : Nat
+  = run (handle (handle (both 1) {
+              | return x → x
+              | ask n k → k 10
+            }) {
+      | return x → x
+      | tell n k → k 5
+    })
+
+-- The host's side of the protocol, written here so the stop can be read
+-- without a host: reify makes the stop a value, kroot ends the run.
+let reify : Nat → Nat → (⊤ → Nat → Step) → Step
+  = λ tag arg k → Request tag arg k
+
+let kroot : ⊤ → Nat → Step
+  = λ d v → Done v
+
+-- The handler names ask only, so tell leaves the program as the host's
+-- stop: Request 1 1 k.
+let stopped : Step
+  = (handle (both 1) {
+      | return x → x
+      | ask n k → k 10
+    }) reify kroot
+
+let stop_tag : Nat
+  = match stopped {
+      | Request tag arg k → tag
+      | Done v → 999
+    }
+
+let stop_arg : Nat
+  = match stopped {
+      | Request tag arg k → arg
+      | Done v → 999
+    }
+
+-- The host answers the stop with 5; the computation resumes, the handler
+-- answers ask with 10, and the run ends Done 15.
+let resumed : Nat
+  = match stopped {
+      | Request tag arg k → (match (k reify 5) {
+          | Done v → v
+          | Request t a j → 998
+        })
+      | Done v → 999
+    }
+
+-- A deep handler resumes with its own dispatch whatever the operation's tag.
+-- The arms after a handler's first tag sit inside the tag cascade's
+-- succ-laws; their resume handed the computation a broken dispatch, so the
+-- NEXT operation failed. tell is tag 1.
+let tell_twice : {Tell | r} Nat
+  = (x <- tell 1 in y <- tell 2 in pure (Reaver.BPLAN.add x y))
+
+-- tell twice under one tell arm: 5 + 5.
+let tell_twice_handled : Nat
+  = run (handle tell_twice {
+      | return x → x
+      | tell n k → k 5
+    })
+
+-- One handler with arms for both operations, the computation performing
+-- both: 5 + 10.
+let both_one_handler : Nat
+  = run (handle (both 1) {
+      | return x → x
+      | tell n k → k 5
+      | ask n k → k 10
+    })
+
+-- A third operation, note (tag 2), forwarded by a handler that names ask and
+-- tell: the forward is built inside a succ-law too. The outer handler
+-- answers note, and the computation's next operations reach the inner
+-- handler again: 100 + 5 + 10.
+eff Note {
+  note : Nat → Nat
+}
+
+let three : Nat → {Ask, Tell, Note | r} Nat
+  = λ n → (x <- note n in y <- tell n in z <- ask n in pure (Reaver.BPLAN.add x (Reaver.BPLAN.add y z)))
+
+let forwarded_then_more : Nat
+  = run (handle (handle (three 1) {
+              | return x → x
+              | tell n k → k 5
+              | ask n k → k 10
+            }) {
+      | return x → x
+      | note n k → k 100
+    })

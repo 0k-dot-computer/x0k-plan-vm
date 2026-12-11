@@ -1,0 +1,38 @@
+-- The forms beside a refused `let y = helper n` that still compile and
+-- answer: `helper` is a pure entry (its body is `pure …`), and its
+-- computation is run, bound, named and then bound, partially applied,
+-- returned, or not the entry at all (FORK.md divergence 37).
+external mod Reaver.BPLAN {
+  add : Nat → Nat → Nat
+}
+
+eff Echo { echo : Nat → Nat }
+
+let helper : Nat → Nat = λ n → pure (BPLAN.add n 1)
+let plain : Nat → Nat = λ n → BPLAN.add n 1
+let asker : Nat → Nat = λ n → echo n
+
+-- a bind runs the computation, and so does `run`
+let via_bind : Nat → Nat = λ n → y ← helper n in pure (BPLAN.add y 10)
+let via_run : Nat → Nat = λ n → let y = run (helper n) in BPLAN.add y 10
+-- the computation named, then bound
+let named : Nat → Nat = λ n → let c = helper n in y ← c in pure (BPLAN.add y 10)
+-- fewer arguments than the entry's lambdas: a function, not a computation
+let partial : Nat → Nat = λ n → let f = helper in y ← f n in pure (BPLAN.add y 10)
+-- the computation returned as the body's own computation
+let returned : Nat → Nat = λ n → let c = helper n in c
+-- a helper that is not a pure entry, in a let
+let plain_let : Nat → Nat = λ n → let y = plain n in pure (BPLAN.add y 10)
+-- an effectful helper named in a let, then bound under a handler
+let effect_let : Nat → Nat = λ n → let c = asker n in y ← c in pure (BPLAN.add y 10)
+-- a parameter that shadows the entry's name is not the entry
+let shadowed : (Nat → Nat) → Nat = λ helper → let y = helper 4 in BPLAN.add y 10
+
+let from_bind = run (via_bind 4)
+let from_run = via_run 4
+let from_named = run (named 4)
+let from_partial = run (partial 4)
+let from_returned = run (returned 4)
+let from_plain = run (plain_let 4)
+let from_effect = run (handle (effect_let 4) { | return v → v | echo nn kk → kk nn })
+let from_shadowed = shadowed (λ n → BPLAN.add n 1)

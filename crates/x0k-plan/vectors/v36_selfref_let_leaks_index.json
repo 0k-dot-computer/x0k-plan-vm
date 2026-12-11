@@ -1,0 +1,40 @@
+{
+ "kind": "value",
+ "comment": "D-014, and this one is OURS. An arity-1 law whose body is the let (1 2 2) \u2014 bind v = ref2, the slot being created, then return ref2. SPEC.txt puts a HOLE in that slot (B[a,n+1,(e <>),b,k]) and E[<>] = E[<>], so the reduction never terminates. marduk reifies that as PlanLoop: E: hole encountered. We have no hole \u2014 Val has four constructors where marduk has five \u2014 so the slot is absent, ref 2 falls through Rnex = x, and we return the de Bruijn INDEX as a literal: Nat(2). A silent wrong answer, the D-001b/D-006 shape. Expected to FAIL the spec lane until the hole exists.",
+ "value": [
+  "a",
+  [
+   "p",
+   [
+    "l",
+    "1",
+    [
+     "n",
+     "0"
+    ],
+    [
+     "a",
+     [
+      "a",
+      [
+       "n",
+       "1"
+      ],
+      [
+       "n",
+       "2"
+      ]
+     ],
+     [
+      "n",
+      "2"
+     ]
+    ]
+   ]
+  ],
+  [
+   "n",
+   "7"
+  ]
+ ]
+}

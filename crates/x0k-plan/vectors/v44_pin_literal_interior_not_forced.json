@@ -1,0 +1,5 @@
+{
+  "kind": "value",
+  "note": "S0(2 ...) over the pin LITERAL <(0 BAD)>, D-031(b)'s shape: a pin the codec builds, not S0(0 i). The p-branch ignores the interior: 0xb1 (177) unless an engine forces a pin's interior when it loads or eliminates it. Pins the restated D-031(b).",
+  "value": ["a", ["p", ["n", "0"]], ["a", ["a", ["a", ["a", ["a", ["a", ["n", "2"], ["l", "1", ["n", "0"], ["n", "b1"]]], ["l", "3", ["n", "0"], ["n", "b2"]]], ["l", "2", ["n", "0"], ["n", "b3"]]], ["n", "b4"]], ["l", "1", ["n", "0"], ["n", "b5"]]], ["p", ["a", ["n", "0"], ["a", ["p", ["a", ["n", "0"], ["n", "1"]]], ["n", "2"]]]]]]
+}

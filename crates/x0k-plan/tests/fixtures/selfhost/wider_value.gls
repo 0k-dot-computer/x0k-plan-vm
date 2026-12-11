@@ -1,0 +1,29 @@
+-- A value wider than every field arm of its match takes the catch-all: a
+-- two- or three-field value against one-field arms, a three- or four-field
+-- value against two-field arms, a four-field value against a three-field
+-- arm.  With the catch-all's captures, and the arms still answering.
+type Shape =
+  | WOne Nat
+  | WTwo Nat Nat
+  | WOther Nat
+  | WPair Nat Nat
+  | WThree Nat Nat Nat
+  | WFour Nat Nat Nat Nat
+
+let unary = λ value → match value { | WOne one → one | WOther other → other | _ → 9 }
+let unary_capture = λ base value → match value { | WOne one → one | WOther other → other | _ → base }
+let binary = λ value → match value { | WTwo left right → right | _ → 9 }
+let binary_multi = λ value → match value { | WTwo left right → right | WPair left right → left | _ → 8 }
+let wide = λ value → match value { | WThree first second third → third | _ → 6 }
+
+let from_unary = unary (WTwo 1 2)
+let from_unary_three = unary (WThree 1 2 3)
+let from_unary_arm = unary (WOther 4)
+let from_unary_capture = unary_capture 30 (WTwo 1 2)
+let from_binary = binary (WThree 1 2 3)
+let from_binary_four = binary (WFour 1 2 3 4)
+let from_binary_arm = binary (WTwo 1 2)
+let from_binary_multi = binary_multi (WThree 1 2 3)
+let from_binary_multi_arm = binary_multi (WPair 4 5)
+let from_wide = wide (WFour 1 2 3 4)
+let from_wide_arm = wide (WThree 1 2 3)

@@ -1,0 +1,102 @@
+[package]
+name = "x0k-plan"
+version = "0.1.0"
+edition = { workspace = true }
+license = "MIT"
+description = "Rust PLAN evaluator (Pin/Law/App/Nat graph reduction) — the one evaluator of corpora/x0k/decisions/architecture/surfaces/gallowglass-substrate.md. Byte-compatible with the legacy Python bevaluate backend."
+repository = "https://github.com/0k-dot-computer/x0k-plan-vm"
+readme = "../../README.md"
+keywords = ["plan", "virtual-machine", "gallowglass", "conformance", "literate-programming"]
+
+[dependencies]
+num-bigint = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["unbounded_depth"] }
+# Pin content-addressing: spec/07-seed-format.md §10 mandates BLAKE3-256.
+blake3 = "1"
+# Journal-hash fallback alg (servitor edge registry records sha256 when
+# blake3 is unavailable); the differ asserts whichever the oracle runs.
+sha2 = "0.10"
+tracing = { version = "0.1", optional = true }
+uuid = { version = "1", features = ["v4"], optional = true }
+
+# The host cog cache locates the account's home in the password database
+# (x0k:implementation/plan-vm/self-host, "One cache, wherever we compile").
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+# The allocator the binaries that run the machine (gls_backend, vm_server,
+# law_profile, differ) name, behind `jemalloc`; the library itself never
+# names one.
+tikv-jemallocator = { version = "0.6", optional = true }
+
+[features]
+# `x0k-checkout` serves only this crate's own tests, so a crate that depends on
+# the library sets `default-features = false`.
+default = []
+# Opt-in: gls_backend, vm_server, law_profile and differ allocate through
+# jemalloc when built with `--features jemalloc`, as tools/ builds them. A
+# default would compile jemalloc's C sources into every build that reaches
+# the library, which names no allocator. The machine allocates
+# and frees a node or a frame on nearly every step; under glibc's malloc that
+# was about a third of a compile's cycles, and jemalloc cut a compiler
+# generation's instructions 18% and the default-tree check's peak RSS from
+# 14.4 to 10.8 GB (x0k:implementation/plan-vm/machine, "Where the time goes").
+# Unix only: jemalloc-sys builds through autoconf.
+jemalloc = ["dep:tikv-jemallocator"]
+# The machine's own timeline rows: a `vm_segment` row at every segment close
+# and a `vm_trace` row per `Trace` (x0k:implementation/plan-vm/machine, "What
+# a segment reports"), with no per-step instrument. Off by default so the
+# evaluator core keeps its zero-dependency, lift-verbatim property
+# (corpora/x0k/decisions/architecture/surfaces/gallowglass-substrate.md).
+# The rows are plain `tracing` events with a documented field schema (machine,
+# "What a segment reports"); this feature depends on `tracing` and on
+# nothing of x0k's. Whoever installs a subscriber turns them into rows: in
+# x0k that is x0k-env's, which keeps any event's fields as its row
+# (corpora/x0k/decisions/architecture/surfaces/plan-vm-public-surface.md).
+timeline = ["dep:tracing"]
+# Everything `timeline` emits, plus the served binaries' events (vm_server:
+# cog-compile and effect boundaries) and the per-law step profiler, which
+# costs every step a charge.
+observability = ["timeline", "dep:uuid"]
+x0k-subscriber = [] # severed in this publication: its dependency is not published; enabling it does not build
+# `cache-events`: the cog cache's two warnings, a store tightened to 0700
+# and a store it cannot keep private, as `tracing` events, without the
+# machine's timeline rows (x0k:implementation/plan-vm/self-host). The
+# quarantined vm_host (x0k-vm-host) and the cog tools ask for them.
+cache-events = ["dep:tracing"]
+x0k-checkout = [] # severed in this publication: not supported here; the crate declares it, this publication does not enable it
+# `rung-2`: the tests past validation rung 1 (docs/agent/validation-rungs.md):
+# they run vm_server, gls_backend or a repository tool as a process, compile
+# through the host's shared cog cache, or take seconds. Off by default, so
+# `cargo test -p x0k-plan` is the rung-1 suite; the Servitor gate's plan-vm
+# configuration turns it on.
+rung-2 = []
+# `step-trace`: one event per machine step, to a sink an embedder installs
+# (x0k:implementation/plan-vm/step-trace), for a figure that animates a
+# reduction. Off by default and compiled out without it. It adds no
+# dependency and reads no clock, so a wasm32 guest builds it.
+step-trace = []
+
+# The per-law step profiler reads a counter that only `observability`
+# compiles (x0k:implementation/plan-vm/machine), so the binary follows it.
+# It carries no tests, and a test target behind a feature is one the Servitor
+# gate refuses to guess about, so it is not a test target.
+[[bin]]
+name = "law_profile"
+path = "src/bin/law_profile.rs"
+required-features = ["observability"]
+test = false
+
+# The compile profiler and benchmark driver (x0k:implementation/plan-vm/
+# self-host, "Measuring a compile" and "Benchmarks") writes to the timeline
+# through x0k's subscriber, so it needs `x0k-subscriber`;
+# its per-law rows appear when `observability` compiles the counter in, and
+# its benchmarks measure the build without it.
+[[bin]]
+name = "compile_profile"
+path = "src/bin/compile_profile.rs"
+required-features = ["x0k-subscriber"]
+test = false
+
+[dev-dependencies]
+tempfile = "3"

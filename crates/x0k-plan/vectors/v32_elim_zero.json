@@ -1,0 +1,60 @@
+{
+ "kind": "value",
+ "comment": "Spec-form eliminator, z branch: C___z_0 = z, zero arguments \u2014 the handler IS the result. New 2026-08-26: the legacy fossil suite never covered a zero scrutinee, so this branch had no vector in either calling convention.",
+ "value": [
+  "a",
+  [
+   "p",
+   [
+    "n",
+    "0"
+   ]
+  ],
+  [
+   "a",
+   [
+    "a",
+    [
+     "a",
+     [
+      "a",
+      [
+       "a",
+       [
+        "a",
+        [
+         "n",
+         "2"
+        ],
+        [
+         "n",
+         "b1"
+        ]
+       ],
+       [
+        "n",
+        "b2"
+       ]
+      ],
+      [
+       "n",
+       "b3"
+      ]
+     ],
+     [
+      "n",
+      "b4"
+     ]
+    ],
+    [
+     "n",
+     "b5"
+    ]
+   ],
+   [
+    "n",
+    "0"
+   ]
+  ]
+ ]
+}

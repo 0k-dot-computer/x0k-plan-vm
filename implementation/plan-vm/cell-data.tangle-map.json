@@ -1,0 +1,17 @@
+{
+  "source": "implementation/plan-vm/cell-data.md",
+  "source_hash": "bb10a2b18543bd53",
+  "pipelines": [
+    {
+      "kind": "identity-tangle",
+      "input_hashes": {},
+      "config_hash": "cd735aca1a5d5043",
+      "outputs": [
+        {
+          "path": "crates/x0k-plan/src/data.rs",
+          "hash": "59c76822c1a9a533"
+        }
+      ]
+    }
+  ]
+}

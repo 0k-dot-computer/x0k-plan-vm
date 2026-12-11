@@ -1,0 +1,17 @@
+{
+  "source": "implementation/plan-vm/datum.md",
+  "source_hash": "630e4340c071e06c",
+  "pipelines": [
+    {
+      "kind": "identity-tangle",
+      "input_hashes": {},
+      "config_hash": "9f8cff51c71ab2b3",
+      "outputs": [
+        {
+          "path": "crates/x0k-plan/src/datum.rs",
+          "hash": "66095956c08ffa12"
+        }
+      ]
+    }
+  ]
+}

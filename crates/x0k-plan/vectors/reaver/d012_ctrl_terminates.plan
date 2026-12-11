@@ -1,0 +1,3 @@
+@boot
+(#bind twice (#pin (#law "twice" (twice x) x)))
+(Trace (twice 7) 0)
